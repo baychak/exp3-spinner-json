@@ -2,8 +2,13 @@
 
 Адаптивное колесо стратегий (многорукий бандит EXP3 с забыванием), хранение состояния в JSON.
 
-## Быстрый старт
+## Требования
 
+- Python 3.10+
+- Windows, Linux или macOS
+- Браузер (UI доступен по статическому файлу)
+
+---
 
 ## Быстрый старт (Windows, PowerShell)
 
@@ -20,16 +25,25 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 # 4. Установить зависимости
 pip install -r requirements.txt
 
-# 5. Запустить сервер (по умолчанию читает/пишет data/state.json)
-python -m uvicorn app:app --reload
+# 5а. Запустить сервер (CLI uvicorn)
+python -m uvicorn app:app --host 127.0.0.1 --port 8000 --reload
+
+# 5б. Альтернатива: запустить app.py (откроет браузер автоматически)
+python .\app.py
 
 # 6. Открыть в браузере:
 http://127.0.0.1:8000/static/index.html
 ```
 
+### Запуск из VS Code (удобно)
+
+- Terminal → Run Task → выберите «Run Uvicorn» — сервер стартует в терминале VS Code.
+- Run and Debug → «Debug API (uvicorn)» — старт с возможностью ставить брейкпоинты.
+
 ### Если не работает активация venv
 - Убедитесь, что используете английскую раскладку и точку в начале: `.\.venv\Scripts\Activate.ps1`
 - Если видите ошибку про ExecutionPolicy — выполните команду выше (п.2).
+- Если при копировании команды в терминал в начале строки появляется лишняя кириллическая буква `с` — переключитесь на английскую раскладку и перепечатайте первые символы, либо запускайте через задачи/дебаг VS Code.
 
 ## Быстрый старт (Linux/Mac)
 
@@ -43,9 +57,14 @@ python -m uvicorn app:app --reload
 
 > Путь к файлу состояния можно переопределить:
 >
-> ```bash
-> SPINNER_STATE_PATH=./my_state.json uvicorn app:app --reload
-> ```
+> - PowerShell (Windows):
+>   ```powershell
+>   $env:SPINNER_STATE_PATH = ".\my_state.json"; python -m uvicorn app:app --host 127.0.0.1 --port 8000 --reload
+>   ```
+> - Bash (Linux/Mac):
+>   ```bash
+>   SPINNER_STATE_PATH=./my_state.json uvicorn app:app --host 127.0.0.1 --port 8000 --reload
+>   ```
 
 ## Как работает
 
@@ -75,6 +94,13 @@ python -m uvicorn app:app --reload
 - `POST /import` — импорт состояния JSON
 - `GET /health` — проверка живости
 
+## Работа с UI
+
+- Откройте страницу `http://127.0.0.1:8000/static/index.html`.
+- Нажмите «Spin», дождитесь остановки колеса.
+- Зафиксируйте результат («Win»/«Loss»). Вероятности пересчитаются.
+- В панели справа можно добавлять/переименовывать/удалять стратегии, а также менять параметры модели.
+
 ## Замечания
 
 - Колесо рисуется на Canvas; указатель фиксирован наверху (0°).
@@ -85,6 +111,12 @@ python -m uvicorn app:app --reload
   - `delete` не позволит опуститься ниже 2.
 - Числовая стабильность: softmax с вычитанием `max(L)`, клиппинг `L` в расчёте экспонент,
   `epsilon` в знаменателе важности.
+
+## Траблшутинг
+
+- Порт 8000 занят — запустите на другом порту: `--port 8010` и откройте `/static/index.html` на новом порту.
+- В PowerShell при запуске команды в начале строки появляется лишняя буква `с` — переключитесь на английскую раскладку или используйте задачи/дебаг VS Code.
+- Ошибка активации venv — временно разрешите выполнение скриптов: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
 ## Лицензия
 

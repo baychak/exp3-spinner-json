@@ -160,9 +160,11 @@ def compute_spin_angle(p: List[float], chosen_idx: int) -> float:
     # Pick a point somewhere inside the sector, away from borders
     inner_margin = min(6.0, span * 0.2)  # at most 6 degrees or 20% of the span
     target_in_sector = start + inner_margin + (span - 2 * inner_margin) * random.random()
-    # Add multiple full rotations for nicer animation
+    # Canvas drawing starts sectors at -90° (12 o'clock),
+    # so compensate by subtracting 90° to make the top pointer land inside the target sector.
+    # Add multiple full rotations for nicer animation.
     rotations = random.randint(4, 7)
-    angle = rotations * 360.0 + target_in_sector
+    angle = rotations * 360.0 + (target_in_sector - 90.0)
     return angle
 
 def recalc_p_and_attach(state: State) -> List[float]:

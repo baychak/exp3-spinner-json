@@ -28,8 +28,8 @@ async function loadState() {
   state = await res.json();
   gammaInp.value = state.params.gamma;
   etaInp.value = state.params.eta;
-  lambdaInp.value = state.params.lambda;
-// ...existing code...
+  // Support both alias and field name just in case server returns lambda_ instead of lambda
+  lambdaInp.value = (state.params.lambda ?? state.params.lambda_) ?? '';
   renderTable();
   drawWheel(0);
 }
@@ -41,8 +41,7 @@ function renderTable() {
       <td>${fmtPct(s.p)}</td>
       <td class="badge">${s.plays}</td>
       <td class="badge ok">${s.wins}</td>
-      <td class="badge warn">${s.losses}</td>
-// ...existing code...
+  <td class="badge warn">${s.losses}</td>
       <td><button data-del="${s.id}">🗑</button></td>
     </tr>
   `).join('');
@@ -195,7 +194,6 @@ function disableControls(spinInProgress) {
   spinBtn.disabled = !!spinInProgress;
   winBtn.disabled = true;
   lossBtn.disabled = true;
-  // ...existing code...
 }
 
 async function sendResult(outcome) {
@@ -223,29 +221,11 @@ async function getPendingChosenId() {
   return window._chosen_id;
 }
 
-// Hook chosen_id storage in Spin flow
-(async function patchSpinChosen(){
-  const orig = doSpin;
-  doSpin = async function() {
-    if (spinning) return;
-    disableControls(true);
-    const res = await fetch('/spin', { method: 'POST' });
-    if (!res.ok) { alert(await res.text()); disableControls(false); return; }
-    const data = await res.json();
-    window._chosen_id = data.chosen_id;
-    state.strategies.forEach((s, i) => s.p = data.p[i]);
-    await animateToAngle(data.spin_angle_deg);
-    winBtn.disabled = false;
-    lossBtn.disabled = false;
-    drawBtn.disabled = false;
-  }
-})();
 
 // Events
 spinBtn.addEventListener('click', doSpin);
 winBtn.addEventListener('click', () => sendResult('win'));
 lossBtn.addEventListener('click', () => sendResult('loss'));
-// ...existing code...
 addBtn.addEventListener('click', async () => {
   const name = newName.value.trim();
   await fetch('/strategies', {
@@ -267,7 +247,6 @@ saveParams.addEventListener('click', async () => {
     gamma: parseFloat(gammaInp.value),
     eta: parseFloat(etaInp.value),
     lambda: parseFloat(lambdaInp.value),
-// ...existing code...
   };
   const res = await fetch('/params', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
