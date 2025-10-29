@@ -12,19 +12,19 @@
     {
       "id": 1,
       "name": "Агро Палладин",
-      "L": 0.0,
-      "plays": 0,
-      "wins": 0,
-      "losses": 0,
+      "L": 4.341832578131331,
+      "plays": 2,
+      "wins": 1,
+      "losses": 1,
       "draws": 0
     },
     {
       "id": 2,
       "name": "Охотник на зверях",
-      "L": 0.0,
-      "plays": 0,
-      "wins": 0,
-      "losses": 0,
+      "L": 7.172787649694124,
+      "plays": 3,
+      "wins": 2,
+      "losses": 1,
       "draws": 0
     },
     {
@@ -43,9 +43,5 @@
     "lambda": 0.01,
     "draw_value": 0.5,
     "epsilon": 1e-09
-  },
-  "pending": {
-    "chosen_id": 0,
-    "timestamp": "2025-10-29T02:30:09.728442+00:00"
   }
 }
