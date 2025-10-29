@@ -1,3 +1,23 @@
+# --- Автооткрытие браузера при запуске ---
+
+import sys
+import webbrowser
+import time
+import threading
+
+# --- Автооткрытие браузера при запуске ---
+def open_browser_later(url, delay=1.5):
+    def _open():
+        time.sleep(delay)
+        webbrowser.open(url)
+    threading.Thread(target=_open, daemon=True).start()
+
+if __name__ == "__main__":
+    port = 8000
+    url = f"http://127.0.0.1:{port}/static/index.html"
+    open_browser_later(url)
+    import uvicorn
+    uvicorn.run("app:app", host="127.0.0.1", port=port, reload=True)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles

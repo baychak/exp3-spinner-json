@@ -7,7 +7,7 @@ const ctx = wheel.getContext('2d');
 const spinBtn = document.getElementById('spinBtn');
 const winBtn = document.getElementById('winBtn');
 const lossBtn = document.getElementById('lossBtn');
-const drawBtn = document.getElementById('drawBtn');
+
 const strategiesTable = document.getElementById('strategiesTable');
 const newName = document.getElementById('newName');
 const addBtn = document.getElementById('addBtn');
@@ -15,7 +15,7 @@ const resetBtn = document.getElementById('resetBtn');
 const gammaInp = document.getElementById('gamma');
 const etaInp = document.getElementById('eta');
 const lambdaInp = document.getElementById('lambda');
-const drawvInp = document.getElementById('drawv');
+
 const saveParams = document.getElementById('saveParams');
 const exportBtn = document.getElementById('exportBtn');
 const importBtn = document.getElementById('importBtn');
@@ -29,7 +29,7 @@ async function loadState() {
   gammaInp.value = state.params.gamma;
   etaInp.value = state.params.eta;
   lambdaInp.value = state.params.lambda;
-  drawvInp.value = state.params.draw_value;
+// ...existing code...
   renderTable();
   drawWheel(0);
 }
@@ -42,14 +42,14 @@ function renderTable() {
       <td class="badge">${s.plays}</td>
       <td class="badge ok">${s.wins}</td>
       <td class="badge warn">${s.losses}</td>
-      <td class="badge">${s.draws}</td>
+// ...existing code...
       <td><button data-del="${s.id}">🗑</button></td>
     </tr>
   `).join('');
   strategiesTable.innerHTML = `
     <table>
       <thead>
-        <tr><th>Название</th><th>p</th><th>Игр</th><th>Win</th><th>Loss</th><th>Draw</th><th></th></tr>
+  <tr><th>Название</th><th>p</th><th>Игр</th><th>Win</th><th>Loss</th><th></th></tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>
@@ -149,14 +149,21 @@ async function doSpin() {
     return;
   }
   const data = await res.json();
+  // Сохраняем выбранную стратегию для sendResult
+  window._chosen_id = data.chosen_id;
   // Update local p to match response (for drawing during animation)
   state.strategies.forEach((s, i) => s.p = data.p[i]);
   const targetAngle = data.spin_angle_deg;
+  // Показываем выбранную стратегию
+  const chosenDiv = document.getElementById('chosenStrategy');
+  const chosen = state.strategies.find(s => s.id === data.chosen_id);
+  if (chosenDiv) {
+    chosenDiv.textContent = chosen ? `Выпала стратегия: ${chosen.name}` : '';
+  }
   await animateToAngle(targetAngle);
   // Enable result buttons
   winBtn.disabled = false;
   lossBtn.disabled = false;
-  drawBtn.disabled = false;
 }
 
 async function animateToAngle(target) {
@@ -188,7 +195,7 @@ function disableControls(spinInProgress) {
   spinBtn.disabled = !!spinInProgress;
   winBtn.disabled = true;
   lossBtn.disabled = true;
-  drawBtn.disabled = true;
+  // ...existing code...
 }
 
 async function sendResult(outcome) {
@@ -238,7 +245,7 @@ async function getPendingChosenId() {
 spinBtn.addEventListener('click', doSpin);
 winBtn.addEventListener('click', () => sendResult('win'));
 lossBtn.addEventListener('click', () => sendResult('loss'));
-drawBtn.addEventListener('click', () => sendResult('draw'));
+// ...existing code...
 addBtn.addEventListener('click', async () => {
   const name = newName.value.trim();
   await fetch('/strategies', {
@@ -260,7 +267,7 @@ saveParams.addEventListener('click', async () => {
     gamma: parseFloat(gammaInp.value),
     eta: parseFloat(etaInp.value),
     lambda: parseFloat(lambdaInp.value),
-    draw_value: parseFloat(drawvInp.value),
+// ...existing code...
   };
   const res = await fetch('/params', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
