@@ -1,0 +1,40 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+.Python
+
+# Build / packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Testing / coverage / type checking
+.pytest_cache/
+.coverage*
+htmlcov/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+# Keep VS Code settings committed (tasks/launch), so do NOT ignore .vscode/
+
+# Environment files / secrets
+*.env
+*.env.*
+
+# App data: keep folder but ignore its contents
+data/*
+!data/.gitkeep
+
+# Node / web (if added later)
+node_modules/
+*.log
