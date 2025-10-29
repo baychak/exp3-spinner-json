@@ -1,0 +1,51 @@
+{
+  "strategies": [
+    {
+      "id": 0,
+      "name": "Deck A",
+      "L": 0.0,
+      "plays": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "id": 1,
+      "name": "Deck B",
+      "L": 0.0,
+      "plays": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "id": 2,
+      "name": "Deck C",
+      "L": 0.0,
+      "plays": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    },
+    {
+      "id": 3,
+      "name": "Deck D",
+      "L": 0.0,
+      "plays": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0
+    }
+  ],
+  "params": {
+    "gamma": 0.1,
+    "eta": 0.5,
+    "lambda": 0.01,
+    "draw_value": 0.5,
+    "epsilon": 1e-09
+  },
+  "pending": {
+    "chosen_id": 2,
+    "timestamp": "2025-10-29T00:43:18.408024+00:00"
+  }
+}
